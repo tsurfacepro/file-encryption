@@ -13,21 +13,12 @@
     <div class='log-container' id='logContainer'></div>
     <div class='files-container'>
 
-    <!-- <? for (let i = 0; i < files.length; i++) { ?> -->
-      <!-- <div class='file-container'>
-        <div class='file-block'>
-          <h2>[<?= files[i].folderName ?>] <?= files[i].name; ?> <i style="color: grey">(created: <?=formatDate(files[i].dateCreated) ?>)</i></h2>
-        </div>
-      </div> -->
-      <!-- <? } ?> -->
     </div>
 
     <div class='input-wrapper' id='encryptTextEditor'></div>
 
     <script>
-      // if (navigator.userAgentData.mobile) document.body.classList.add('mobile');
 
-      // alert(1);
       const addLog = str => {
         const splitter = logContainer.innerHTML == '' ?  '' : ' -> ';
         logContainer.innerHTML = ''.concat(logContainer.innerHTML, splitter, str);
@@ -39,6 +30,8 @@
         alert('No encryptTextEditor found');
         throw new Error('No encryptTextEditor found');
       }
+
+      encryptTextEditorDom.innerHTML = '';
 
 
       const saveToFile = (value) => {
