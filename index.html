@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <title>forge-hash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <script src="js/forge.js"></script>
+    <script src="js/aes.js"></script>
+    <script src="js/encryptTextEditor.js"></script>
+  </head>
+  <body>
+    <div class='log-container' id='logContainer'></div>
+    <div class='files-container'>
+
+    <!-- <? for (let i = 0; i < files.length; i++) { ?> -->
+      <!-- <div class='file-container'>
+        <div class='file-block'>
+          <h2>[<?= files[i].folderName ?>] <?= files[i].name; ?> <i style="color: grey">(created: <?=formatDate(files[i].dateCreated) ?>)</i></h2>
+        </div>
+      </div> -->
+      <!-- <? } ?> -->
+    </div>
+
+    <div class='input-wrapper' id='encryptTextEditor'></div>
+
+    <script>
+      // if (navigator.userAgentData.mobile) document.body.classList.add('mobile');
+
+      // alert(1);
+      const addLog = str => {
+        const splitter = logContainer.innerHTML == '' ?  '' : ' -> ';
+        logContainer.innerHTML = ''.concat(logContainer.innerHTML, splitter, str);
+      };
+
+
+      const encryptTextEditorDom = document.getElementById('encryptTextEditor')
+      if (!encryptTextEditor) {
+        alert('No encryptTextEditor found');
+        throw new Error('No encryptTextEditor found');
+      }
+
+
+      const saveToFile = (value) => {
+        const file = new File([value], 'encrypted.txt', { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file);
+        link.download = Date.now() + '.txt'
+        link.click();
+      }
+
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      encryptTextEditorDom.appendChild(fileInput);
+
+
+      const buttonContainer = createButtonContainer([{
+        className: 'create-btn btn',
+        textContent: 'Create new file',
+        onClick: () => {
+          const encryptTextEditor = new CEncryptTextEditor({
+            container: encryptTextEditorDom,
+            onSave: (value) => {
+              // save to file
+              saveToFile(value);
+            },
+            onLog: addLog
+
+          })
+
+          encryptTextEditor.run();
+        }
+      }])
+
+      encryptTextEditorDom.appendChild(buttonContainer);
+
+      fileInput.addEventListener('change', (ev) => {
+        if (ev.target.files.length > 0) {
+          const reader = new FileReader();
+
+          reader.addEventListener(
+            "load",
+            () => {
+              const encryptTextEditor = new CEncryptTextEditor({
+                container: encryptTextEditorDom,
+                value: reader.result,
+                onSave: (value) => {
+                  saveToFile(value);
+                },
+                onLog: addLog
+              })
+
+              encryptTextEditor.run();
+            },
+            false,
+          );
+
+          reader.readAsText(ev.target.files[0]);
+        } else {
+          alert('No file chosen')
+        }
+      })
+
+
+      </script>
+  </body>
+</html>
