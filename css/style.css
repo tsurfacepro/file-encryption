@@ -1,3 +1,7 @@
+html {
+  font-size: 16px;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -11,8 +15,8 @@ body {
   text-align: center;
   text-decoration: none;
   display: inline-block;
-  font-size: 1.3em;
-  margin-right: 40px;
+  font-size: 1.3rem;
+  /* margin-right: 40px; */
   border-radius: 3px;
 }
 
@@ -41,9 +45,13 @@ body {
   color: #231e00;
 }
 
+input, select {
+  font-size: 1rem;
+}
+
 input[type=file] {
   margin: 8px 0;
-  padding: 12px 20px;
+  padding: 15px 0;
 }
 
 input[type=text],input[type=password], select, textarea {
@@ -60,42 +68,24 @@ textarea {
   padding: 0 2px;
   resize: none;
   height: 50vh;
+  font-size: 0.8rem;
 }
 
 .input-wrapper {
   border-radius: 5px;
   background-color: #f2f2f2;
   padding: 20px;
+  font-size: 1.3rem;
 }
 
 .button-container {
   display: flex;
+  gap: 40px;
 }
 
 .log-container {
   padding: 20px 20px 0 20px;
-  font-size: 1.3em;
-}
-
-@media only screen and (max-width: 768px) {
-
-  body {
-    font-size: 16px;
-  }
-
-  input,  textarea {
-    font-size: 1.4em
-  }
-
-  /* .btn {
-    flex: 1;
-    font-size: 2em;
-    padding: 30px;
-  } */
-
-  .button-container {
-    padding-top: 40px;
-  }
+  font-size: 1.3rem;
 }
 
 ul {
@@ -109,10 +99,44 @@ ul li {
   padding: 20px 0;
   padding-left: 10px;
   border-bottom: 1px solid #ccc;
-  font-size: 1.4em;
+  font-size: 1rem;
   margin: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
 }
 
+@media only screen and (max-width: 768px) {
+
+  /* body {
+    font-size: 16px;
+  } */
+
+  input {
+    font-size: 1.2rem
+  }
+
+  textarea {
+    font-size: 0.9rem;
+  }
+
+  ul li {
+    justify-content: center;
+    gap: 20px;
+    padding-left: 0;
+
+  }
+
+  ul li span {
+    flex: 1;
+  }
+
+
+  .button-container {
+    padding-top: 40px;
+    flex-direction: column;
+  }
+}
 
 /* Switch Checkbox  */
 

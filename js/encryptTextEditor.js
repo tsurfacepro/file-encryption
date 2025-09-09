@@ -62,8 +62,8 @@ const createUlList = (props) => {
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
-    checkbox.style.width = '24px';
-    checkbox.style.height = '24px';
+    checkbox.style.width = '2rem';
+    checkbox.style.height = '2rem';
 
     checkbox.checked = liShown;
     checkbox.addEventListener('change', () => {
@@ -240,11 +240,12 @@ class CEncryptTextEditor {
       button.style.marginBottom = '8px';
       button.style.marginTop = '8px';
 
-      button.textContent = '🔎';
+      button.textContent = 'Look up';
       button.addEventListener('click', () => {
         ulListContainer.innerHTML = '';
+        const searchValue = input.value.toLocaleLowerCase();
         const items = value.split('\n').filter(line => {
-          return line.includes(input.value);
+          return line.includes(searchValue);
         });
         if (items.length === 0) {
           ulListContainer.innerHTML = 'No items found';
